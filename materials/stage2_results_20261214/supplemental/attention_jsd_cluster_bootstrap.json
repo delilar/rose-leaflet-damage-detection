@@ -1,0 +1,29 @@
+{
+  "objects": 885,
+  "groups_sampling_frame": 82,
+  "groups_with_objects": 61,
+  "delta_object_weighted_mean": -0.0005950921406167528,
+  "CI95_low": -0.02613525328896788,
+  "CI95_high": 0.022299446780466903,
+  "B_valid": 2000,
+  "undefined_draws_discarded": 0,
+  "bootstrap_tail_diagnostic": 0.9695152423788106,
+  "seed": 20261210,
+  "run_hash": "b24aa118fc2cf7344b621e56c5dcacf18e6478a0ce793e3b5c3ccb51b8ac0463",
+  "mean_JSD_C5_nats": 0.32840893912569924,
+  "mean_JSD_C7_nats": 0.3278138469850825,
+  "all_expected_Mixed_paired": true,
+  "provenance": "Frozen manifest/GT/weights, held-out fold prediction membership, train bank and nested exclusions checked structurally",
+  "split_fine_groups_in_original_coarse_ids": {
+    "G_181": [
+      "GC_035",
+      "GC_041",
+      "GC_042"
+    ],
+    "G_169": [
+      "GC_035",
+      "GC_042"
+    ]
+  },
+  "limitations": "JSD is attention separation, not proof of symptom specialization. Original coarse IDs contain split fine groups; this percentile interval is descriptive conditional resampling, not validated independent-session uncertainty. Frozen original IDs are retained without silently unioning them. Tail proportion is descriptive, not a calibrated null-test p-value."
+}

@@ -1,0 +1,15 @@
+{
+  "run_hash": "b24aa118fc2cf7344b621e56c5dcacf18e6478a0ce793e3b5c3ccb51b8ac0463",
+  "warmup_per_case": 3,
+  "repeats_per_case": 10,
+  "mode": "B",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "input": "Actual immutable dataset JPEG/PNG, local source files; normal OS file cache after warmup",
+  "includes": "Fresh cv2 decode, letterbox, CPU->GPU transfer, FP32 detector, raw decode/NMS, actual top-N cap if controlled, PIL decode and crop/Resize/Normalize, AMP classifier in frozen batches, score fusion, Bg rejection and output ranking, final CUDA synchronize",
+  "excludes": "Checkpoint loading, pretrained downloads, training, GT IO, writes of results/logs, rendering",
+  "timing": "Wall clock bracketed by CUDA synchronization; models resident; no replayed logits, cached inference crops, or synthetic RGB",
+  "interpretation": "Controlled N is a proposal-processing budget, not biological leaf count; natural GT-count bins with no real image remain unmeasured. Warm repeated measurements are hardware/workload diagnostics, not a statistical guarantee of deployment tail latency.",
+  "time_utc": "2026-12-14T20:07:12.335531+00:00"
+}

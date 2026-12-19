@@ -1,0 +1,2 @@
+# Preserve the byte identity of the template and frozen experiment files.
+* -text

@@ -1,0 +1,9 @@
+/build/
+/.ci-fontcheck/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.xdv
+.ipynb_checkpoints/
