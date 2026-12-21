@@ -92,7 +92,17 @@ class Renderer:
                     raise ValueError(f'Unknown bibliography key: {key}')
                 if key not in self.citations:
                     self.citations.append(key)
-            out.append('[' + ', '.join(str(self.citations.index(k)+1) for k in keys) + ']')
+            numbers = sorted({self.citations.index(key) + 1 for key in keys})
+            ranges = []
+            start = end = numbers[0]
+            for number in numbers[1:]:
+                if number == end + 1:
+                    end = number
+                    continue
+                ranges.append(str(start) if start == end else f'{start}-{end}')
+                start = end = number
+            ranges.append(str(start) if start == end else f'{start}-{end}')
+            out.append('[' + ', '.join(ranges) + ']')
             pos = match.end()
         out.append(escape(text[pos:]))
         return ''.join(out)
@@ -205,7 +215,7 @@ class Renderer:
                     initials = ' '.join(word[0]+'.' for word in re.findall(r'[^\W\d_]+',given,re.UNICODE))
                     return surname+', '+initials if surname_first else initials+' '+surname
                 title = f.get('title','')
-                lead = name(authors[0],True)+'. ' if authors and ',' in authors[0] else ''
+                lead = name(authors[0],True)+' ' if authors and ',' in authors[0] else ''
                 text = escape(lead+title)
                 if authors: text += ' / '+escape(', '.join(name(a) for a in authors))
                 venue = f.get('journal',f.get('booktitle',f.get('organization',f.get('publisher',''))))
@@ -218,6 +228,8 @@ class Renderer:
                     label = 'Ст.' if key in ('mohanty2016','wei2026plantseg','georgescu2026','bohram2026','solovyev2021wbf','batool2026instance','luan2026mixed','paul2025stress') else 'С.'
                     text += '. — '+label+' '+escape(f['pages'].replace('--','–'))
                 if f.get('doi'): text += '. — DOI: \\href{https://doi.org/'+f['doi']+'}{'+escape(f['doi'])+'}'
+            if f.get('edn'):
+                text += '. — EDN ' + escape(f['edn'])
             if f.get('url'):
                 text += '. — URL: \\url{'+f['url']+'}'
                 if not f.get('urldate'): raise ValueError(f'Electronic source {key} lacks access date')

@@ -139,9 +139,6 @@ def main():
 \fancyfoot[R]{\scriptsize\thepage}
 \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.2pt}
 \setlength{\footskip}{20pt}
-% PROMPT has contradictory table-number rules. Its final verdict explicitly
-% requires Arabic numbers. The upstream class file itself remains unchanged.
-\renewcommand{\thetable}{\arabic{table}}
 \grnti{28.23.15}
 \asjc{1707}
 \oecd{1.2}
