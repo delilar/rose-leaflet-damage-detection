@@ -139,6 +139,8 @@ class Renderer:
         headers=[self.plain(c.get('children',[])) for c in head['children']]
         if n==4 and 'Режим' in headers:
             weights=[1.05,.45,1.25,1.25]
+        elif n == 5 and 'Среднее ± SD' in headers:
+            weights = [0.95, 0.70, 1.55, 0.84, 0.96]
         cols = ''.join(r'>{\raggedright\arraybackslash}p{\dimexpr ' + f'{w/n:.5f}' + r'\columnwidth-2\tabcolsep\relax}' for w in weights)
         rows = [' & '.join(self.inline(c.get('children', [])) for c in head['children']) + r' \\']
         rows.append(r'\midrule')

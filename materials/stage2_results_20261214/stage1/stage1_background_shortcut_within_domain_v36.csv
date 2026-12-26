@@ -1,0 +1,11 @@
+Subset,Target,Pos_Imgs,Frozen5Fold_AUC,Frozen5Fold_BalAcc,CoarseGroup_AUC
+All (416),Domain (External vs Author),136,0.9955,0.9711,0.991
+All (416),Presence of Infectious,315,0.7363,0.6471,0.7253
+All (416),Presence of Sunburn,142,0.7772,0.7208,0.7528
+All (416),Presence of Mixed,282,0.6943,0.6376,0.6404
+Author only (280),Presence of Infectious,245,0.6655,0.5837,0.684
+Author only (280),Presence of Sunburn,63,0.674,0.5909,0.6786
+Author only (280),Presence of Mixed,205,0.6671,0.6252,0.5767
+External only (136),Presence of Infectious,70,0.6838,0.6232,0.66
+External only (136),Presence of Sunburn,79,0.8799,0.87,0.8805
+External only (136),Presence of Mixed,77,0.7599,0.7481,0.7755
