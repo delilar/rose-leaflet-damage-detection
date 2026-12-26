@@ -208,7 +208,8 @@ class Renderer:
                 # The verified plain record may contain a URL too; emit it once
                 # through xurl so a long address can wrap in a narrow column.
                 record = re.split(r'\.\s*—\s*URL:',f['gost'],maxsplit=1)[0]
-                text = escape(record.rstrip('.'))
+                # Preserve literal quotes through the template's TeX ligature mapping.
+                text = escape(record.rstrip('.')).replace('"', r'\textquotedbl{}')
             else:
                 authors = f.get('author', '').split(' and ') if f.get('author') else []
                 def name(author, surname_first=False):

@@ -89,12 +89,11 @@ def main():
         raise SystemExit('article.md must contain a level-1 title.')
     title = title_match.group(1)
     # Promote metadata to the ORIGINAL class's native title, author and abstract
-    # commands. Unconfirmed affiliation/contact fields stay empty by user request.
+    # commands. Author details follow the department template.
     abstract = re.search(r'## Аннотация\s*\n\n([\s\S]*?)\n\n\*\*Ключевые слова:\*\*\s*(.+)', source)
     if not abstract: raise ValueError('Missing canonical abstract/keywords')
     abstract_text, keyword_text = abstract.groups()
     body_source = source[source.index('## Введение'):]
-    body_source = re.sub(r'\*\*Authors and affiliations:\*\*[^\n]*\n', '', body_source)
     (BUILD / 'article_body.md').write_text(body_source, encoding='utf-8')
     bibliography = [ROOT / 'references.bib']
     revision_bib = ROOT / 'references_revision.bib'
@@ -135,7 +134,6 @@ def main():
 \addto\captionsrussian{\renewcommand{\refname}{ЛИТЕРАТУРА}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \pagestyle{fancy}\fancyhf{}
-\fancyfoot[L]{\scriptsize Рабочая версия — реквизиты авторов не заполнены}
 \fancyfoot[R]{\scriptsize\thepage}
 \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.2pt}
 \setlength{\footskip}{20pt}
@@ -143,8 +141,8 @@ def main():
 \asjc{1707}
 \oecd{1.2}
 \title{__TITLE__}
-\misisauthor{Хахалев Леонид Сергеевич}{}{}{}
-\misisauthor{Мороз Артем Сергеевич}{}{}{}
+\misisauthor{Л.~С.~Хахалев}{кафедра инженерной кибернетики НИТУ~«МИСиС»}{Москва, Россия}{m2619503@edu.misis.ru}
+\misisauthor{А.~С.~Мороз}{кафедра инженерной кибернетики НИТУ~«МИСиС»}{Москва, Россия}{}
 \setabstract{__ABSTRACT__}
 \setkeywords{__KEYWORDS__}
 \begin{document}
