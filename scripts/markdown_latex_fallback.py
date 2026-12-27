@@ -139,8 +139,22 @@ class Renderer:
         headers=[self.plain(c.get('children',[])) for c in head['children']]
         if n==4 and 'Режим' in headers:
             weights=[1.05,.45,1.25,1.25]
-        elif n == 5 and 'Среднее ± SD' in headers:
-            weights = [0.95, 0.70, 1.55, 0.84, 0.96]
+        elif n == 4 and 'A, по фолдам' in headers:
+            weights = [1.16, 1.02, 0.86, 0.96]
+        elif n == 4 and 'Медиана, мс' in headers:
+            weights = [0.96, 0.82, 1.04, 1.18]
+        elif n == 2 and 'Показатель' in headers:
+            weights = [1.06, 0.94]
+        elif n == 2 and 'Прирост, п. п.' in headers:
+            weights = [1.35, 0.65]
+        elif n == 5 and 'Режим' in headers:
+            weights = [0.86, 0.65, 1.64, 0.85, 1.00]
+        elif n == 5 and 'Функция потерь' in headers:
+            weights = [0.83, 1.02, 1.03, 1.40, 0.72]
+        elif n == 5 and 'Ошибка калибровки' in headers:
+            weights = [0.82, 1.10, 0.90, 0.96, 1.22]
+        elif n == 6 and 'Подвыборка' in headers:
+            weights = [1.50, 0.72, 0.85, 0.90, 1.21, 0.82]
         cols = ''.join(r'>{\raggedright\arraybackslash}p{\dimexpr ' + f'{w/n:.5f}' + r'\columnwidth-2\tabcolsep\relax}' for w in weights)
         rows = [' & '.join(self.inline(c.get('children', [])) for c in head['children']) + r' \\']
         rows.append(r'\midrule')
