@@ -142,7 +142,7 @@ def main():
 \oecd{1.2}
 \title{__TITLE__}
 \misisauthor{Л.~С.~Хахалев}{кафедра инженерной кибернетики НИТУ~«МИСиС»}{Москва, Россия}{m2619503@edu.misis.ru}
-\misisauthor{А.~С.~Мороз}{кафедра инженерной кибернетики НИТУ~«МИСиС»}{Москва, Россия}{}
+\misisauthor{А.~С.~Мороз}{кафедра инженерной кибернетики НИТУ~«МИСиС»}{Москва, Россия}{m2620199@edu.misis.ru}
 \setabstract{__ABSTRACT__}
 \setkeywords{__KEYWORDS__}
 \begin{document}
