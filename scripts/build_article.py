@@ -126,17 +126,12 @@ def main():
     wrapper = r'''% Generated from article.md. Edit article.md, not this file.
 % Preliminary manuscript; original data have known split leakage.
 \documentclass{misisarticle}
-\usepackage{fancyhdr}
 \usepackage{float}
 \usepackage{bookmark}
 \usepackage{placeins}
 \raggedbottom
 \addto\captionsrussian{\renewcommand{\refname}{ЛИТЕРАТУРА}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\pagestyle{fancy}\fancyhf{}
-\fancyfoot[R]{\scriptsize\thepage}
-\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.2pt}
-\setlength{\footskip}{20pt}
 \grnti{28.23.15}
 \asjc{1707}
 \oecd{1.2}
@@ -146,7 +141,7 @@ def main():
 \setabstract{__ABSTRACT__}
 \setkeywords{__KEYWORDS__}
 \begin{document}
-\maketitle\thispagestyle{fancy}
+\maketitle
 __BODY__
 \end{document}
 '''

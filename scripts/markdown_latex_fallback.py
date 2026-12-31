@@ -99,10 +99,10 @@ class Renderer:
                 if number == end + 1:
                     end = number
                     continue
-                ranges.append(str(start) if start == end else f'{start}-{end}')
+                ranges.append(f'{start}-{end}' if end - start >= 2 else ','.join(map(str, range(start, end + 1))))
                 start = end = number
-            ranges.append(str(start) if start == end else f'{start}-{end}')
-            out.append('[' + ', '.join(ranges) + ']')
+            ranges.append(f'{start}-{end}' if end - start >= 2 else ','.join(map(str, range(start, end + 1))))
+            out.append('[' + ','.join(ranges) + ']')
             pos = match.end()
         out.append(escape(text[pos:]))
         return ''.join(out)
@@ -201,7 +201,7 @@ class Renderer:
                 if raw == 'Литература': result.append(self.references())
                 else:
                     command = ('section' if level == 1 else 'subsection' if level == 2 else 'subsubsection')
-                    if raw in ('Аннотация', 'English metadata'): command+='*'
+                    if raw == 'Аннотация': command+='*'
                     result.append('\\' + command + '{' + self.text(raw) + '}')
             elif kind == 'list':
                 env = 'enumerate' if node.get('ordered', node.get('attrs', {}).get('ordered')) else 'itemize'
